@@ -226,9 +226,11 @@ ClearHear/
 ├── tools/make_icon.py       generates the .ico from the vector logo
 ├── docs/                    screenshot and icon used by this README
 ├── packaging/clearhear.ico  multi-resolution Windows icon
-├── clearhear.spec           PyInstaller build definition
+├── clearhear.spec           PyInstaller build definition (one-folder)
+├── clearhear_onefile.spec   PyInstaller build definition (portable .exe)
 ├── run.bat                  one-click source launcher
-└── build_windows.bat        reproducible Windows build
+├── build_windows.bat        reproducible Windows build (one-folder)
+└── build_windows_onefile.bat  reproducible Windows build (single .exe)
 ```
 
 ---
@@ -270,6 +272,21 @@ The app is CPU-only and has no network dependencies. Build output is not
 committed to the repository; distribute the whole `dist\ClearHear` folder,
 because the executable depends on its `_internal` directory.
 
+### Single portable executable
+
+If you need **one file** that is easy to send to someone (no folder to keep
+together), build the portable variant:
+
+```powershell
+.\build_windows_onefile.bat
+```
+
+This produces `dist\ClearHear.exe` (about 90 MB). It unpacks itself to a
+temporary directory on launch, so the first start takes 5–10 seconds; the file
+can be copied or sent on its own. Windows SmartScreen may warn about an
+unsigned application — choose **More info → Run anyway**, or sign the
+executable with your own code-signing certificate for public distribution.
+
 ---
 
 ## Troubleshooting
@@ -282,7 +299,7 @@ because the executable depends on its `_internal` directory.
 | Device list is empty | Connect a microphone and headphones, then press **Refresh**. |
 | Duplicate device names | ClearHear merges duplicates and prefers the WASAPI entry, which usually has the best latency. |
 | A device change is ignored | Device changes take effect after stopping and restarting listening. |
-| `Failed to load Python DLL` when starting the `.exe` | The executable was separated from its files. Extract the **whole ZIP** and keep `ClearHear.exe` in the same folder as `_internal\`. Never copy the `.exe` alone. |
+| `Failed to load Python DLL` when starting the `.exe` | The executable was separated from its files. Extract the **whole ZIP** and keep `ClearHear.exe` in the same folder as `_internal\` — never copy the `.exe` alone — or use the single portable executable. |
 | The app does not start after download | Right-click the ZIP → **Properties** → tick **Unblock** → extract again. Antivirus may also have quarantined a DLL; restore it or add an exclusion. |
 | Crackles only in the packaged app | Make sure the whole `dist\ClearHear` folder was copied, not just the `.exe`. |
 

@@ -6,6 +6,11 @@ All notable changes to ClearHear are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Portable single-file build (`build_windows_onefile.bat` → `dist\ClearHear.exe`)
+  for sharing an executable without its `_internal` folder.
+
 ### Planned
 
 - Android companion app (Kotlin + Jetpack Compose) with a Wi-Fi/WebSocket link
