@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clearhear"
+version = "1.0.0"
+description = "Real-time speech enhancement for noisy rooms and large spaces"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Idriss Kabel" }]
+keywords = [
+    "audio",
+    "noise-reduction",
+    "speech-enhancement",
+    "accessibility",
+    "pyside6",
+    "dsp",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Education",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Education",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Sound/Audio :: Capture/Recording",
+    "Topic :: Multimedia :: Sound/Audio :: Players",
+]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "PySide6>=6.8",
+    "sounddevice>=0.5",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "pyinstaller>=6.10"]
+
+[project.gui-scripts]
+clearhear = "clearhear.app:main"
+
+[project.urls]
+Homepage = "https://github.com/IdrissKabel/ClearHear"
+Repository = "https://github.com/IdrissKabel/ClearHear"
+Issues = "https://github.com/IdrissKabel/ClearHear/issues"
+Changelog = "https://github.com/IdrissKabel/ClearHear/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+include = ["clearhear*"]
+
+[tool.setuptools.package-data]
+"clearhear.ui" = ["assets/*.svg", "assets/*.ico", "assets/*.png"]

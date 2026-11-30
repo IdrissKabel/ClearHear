@@ -1,0 +1,63 @@
+name: Bug report
+description: Something is not working as expected in ClearHear.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please do not paste private audio or
+        personal information. ClearHear processes everything locally and keeps
+        no recordings.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem in a few sentences.
+      placeholder: The audio crackles after a few minutes, and the dropout counter increases.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start ClearHear
+        2. Select the microphone and headphones
+        3. Press Start listening
+        4. Speak for two minutes
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      placeholder: The audio should stay clean and continuous.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2 (build 26100)
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python and ClearHear version
+      placeholder: Python 3.14.1, ClearHear 1.0.0 (source or packaged)
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Audio devices
+      description: Microphone and output names, and whether you use WASAPI, MME or DirectSound.
+      placeholder: Microphone (USB) via WASAPI, headphones via WASAPI.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or traceback
+      description: Paste any console output or error dialog text.
+      render: shell

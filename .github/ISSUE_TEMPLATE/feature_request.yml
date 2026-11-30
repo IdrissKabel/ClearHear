@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an improvement or a new capability for ClearHear.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which problem would this solve?
+      description: Describe the situation where ClearHear does not help enough.
+      placeholder: In a large lecture hall the voice is audible but the room echo makes it hard to follow.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like the app to do?
+      placeholder: Add a dereverberation stage with a strength slider.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other tools, settings or workarounds you tried.
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: Windows 11 / Android
