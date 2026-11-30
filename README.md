@@ -282,6 +282,8 @@ because the executable depends on its `_internal` directory.
 | Device list is empty | Connect a microphone and headphones, then press **Refresh**. |
 | Duplicate device names | ClearHear merges duplicates and prefers the WASAPI entry, which usually has the best latency. |
 | A device change is ignored | Device changes take effect after stopping and restarting listening. |
+| `Failed to load Python DLL` when starting the `.exe` | The executable was separated from its files. Extract the **whole ZIP** and keep `ClearHear.exe` in the same folder as `_internal\`. Never copy the `.exe` alone. |
+| The app does not start after download | Right-click the ZIP → **Properties** → tick **Unblock** → extract again. Antivirus may also have quarantined a DLL; restore it or add an exclusion. |
 | Crackles only in the packaged app | Make sure the whole `dist\ClearHear` folder was copied, not just the `.exe`. |
 
 Settings are stored in
